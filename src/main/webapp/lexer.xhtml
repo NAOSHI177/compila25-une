@@ -1,0 +1,31 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="primefaces"
+	template="/WEB-INF/templates/Layout.xhtml">
+	
+	<ui:define name="content">
+		<h1 class="aw-page-title">🔍 Compilador 25-lexer</h1>
+		
+		<h:form id="frm">
+        <p:panel header="🔍 Analizador Léxico">
+            <p:inputTextarea value="#{lexerBean.codigoFuente}" rows="10" cols="80" autoResize="false"/>
+            <p:commandButton value="Analizar" action="#{lexerBean.analizar}" update="tablaTokens"/>
+        <p:commandButton value="Limpiar" type="reset"
+                                 styleClass="ui-button-secondary" style="margin-left:10px;" />
+     
+        </p:panel>
+
+        <p:dataTable id="tablaTokens" var="token" value="#{lexerBean.tokens}" style="margin-top:20px">
+            <p:column headerText="Tipo">
+                <h:outputText value="#{token.tipo}"/>
+            </p:column>
+            <p:column headerText="Valor">
+                <h:outputText value="#{token.valor}"/>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</ui:define>
+	
+</ui:composition>

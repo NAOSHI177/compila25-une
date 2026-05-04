@@ -1,0 +1,104 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:p="primefaces"
+    template="/WEB-INF/templates/Layout.xhtml">
+
+    <ui:define name="content">
+        <h1 class="aw-page-title">🔍 Análisis Semántico</h1>
+
+        <h:form id="frmSemantico">
+
+            <!-- Código Fuente -->
+            <h:panelGrid columns="1" cellpadding="5">
+                <h:link outcome="index" value="Inicio" />
+
+                <h:outputLabel for="codigo" value="Código Fuente:" />
+                <h:inputTextarea id="codigo"
+                                 value="#{semanticoBean.codigoFuente}"
+                                 rows="10" cols="80" />
+            </h:panelGrid>
+
+            <!-- Botones -->
+            <h:panelGroup layout="block" style="margin-top:10px;">
+
+                <!-- Botones de ejemplo -->
+                <p:commandButton value="Ejemplo 1"
+                                 icon="pi pi-file"
+                                 style="margin-left:10px;"
+                                 action="#{semanticoBean.ejemplo1}"
+                                 process="@this"
+                                 update="codigo panelResultados" />
+
+                <p:commandButton value="Ejemplo 2"
+                                 icon="pi pi-file"
+                                 style="margin-left:10px;"
+                                 action="#{semanticoBean.ejemplo2}"
+                                 process="@this"
+                                 update="codigo panelResultados" />
+
+                <p:commandButton value="Ejemplo 3"
+                                 icon="pi pi-file"
+                                 style="margin-left:10px;"
+                                 action="#{semanticoBean.codigoExitoso}"
+                                 process="@this"
+                                 update="codigo panelResultados" />
+
+                <!-- 🔍 Nuevo botón de análisis semántico -->
+                <p:commandButton value="Analizar Semántica"
+                                 icon="pi pi-search"
+                                 styleClass="ui-button-success"
+                                 style="margin-left:20px;"
+                                 action="#{semanticoBean.analizarSemantica}"
+                                 update="panelResultados" />
+            </h:panelGroup>
+
+            <!-- Panel de Resultados -->
+            <p:panel id="panelResultados"
+                     header="Resultados del Análisis Semántico"
+                     style="margin-top:20px;">
+
+                <!-- Resultado general -->
+                <h:panelGroup>
+                    <h:outputText
+                        value="#{semanticoBean.exitoso ? 
+                        '✔ Código semánticamente correcto.' : 
+                        '❌ Se encontraron errores.'}"
+                        escape="false" />
+                </h:panelGroup>
+
+                <!-- Tabla de símbolos -->
+                <h:panelGroup
+                    rendered="#{not empty semanticoBean.tablaSimbolos.listaVariables}"
+                    style="margin-top:10px;">
+                    <h:outputText value="Tabla de Símbolos:" style="font-weight:bold;" />
+                    <h:dataTable value="#{semanticoBean.tablaSimbolos.listaVariables}"
+                                 var="var" border="1" cellpadding="5">
+                        <h:column>
+                            <f:facet name="header">Variable</f:facet>
+                            #{var.nombre}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Tipo</f:facet>
+                            #{var.tipo}
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+
+                <!-- Errores semánticos -->
+                <h:panelGroup rendered="#{not empty semanticoBean.errores}"
+                              style="margin-top:10px;">
+                    <h:outputText value="Errores Semánticos:" style="font-weight:bold;" />
+                    <h:dataTable value="#{semanticoBean.errores}" var="error"
+                                 border="0">
+                        <h:column>
+                            - #{error}
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+            </p:panel>
+
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,20 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="primefaces"
+	template="/WEB-INF/templates/Layout.xhtml">
+
+	<ui:define name="content">
+		<h1>Compilador Didáctico – Introducción</h1>
+		<p>Este compilador acompaña las unidades de la asignatura  y permite explorar de forma práctica cada fase del proceso de compilación.</p>
+
+		<p:dataTable value="#{infoBean.fases}" var="fase">
+			<p:column headerText="Fase">
+				<h:outputText value="#{fase.fase}" />
+			</p:column>
+			<p:column headerText="Descripción">
+				<h:outputText value="#{fase.descripcion}" />
+			</p:column>
+		</p:dataTable>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,32 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="primefaces"
+	template="/WEB-INF/templates/Layout.xhtml">
+
+	<ui:define name="content">
+		<h2>Módulos del Compilador</h2>
+
+		<p:panel styleClass="markdown-style">
+			<ul style="list-style-type: disc; margin-left: 2em;">
+				<li>
+					<p:link outcome="fases" value="🧩🧩 FASES" />
+				</li>
+				<li>
+					<p:link outcome="gramaticas" value="🧩🧩 GRAMATICAS" />
+				</li>
+				<li>
+					<p:link outcome="lexerBuilder" value="🔍 Análisis Léxico" />
+				</li>
+				<li>
+					<p:link outcome="parser" value="🧩 Análisis Sintáctico" />
+				</li>
+				<li>
+					<p:link outcome="semantico" value="🧠 Análisis Semántico" />
+				</li>
+			</ul>
+		</p:panel>
+	</ui:define>
+
+</ui:composition>

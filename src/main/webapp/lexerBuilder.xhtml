@@ -1,0 +1,51 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:p="primefaces"
+    template="/WEB-INF/templates/Layout.xhtml">
+
+    <ui:define name="content">
+        <h1 class="aw-page-title">Compilador </h1>
+
+        <h:form id="frm">
+            <p:panel header="Analizador Léxico con Builder">
+            <p:link outcome="index" value="Inicio" />
+                <p:inputTextarea id="codigoTextarea"
+                    value="#{lexerBuilderBean.codigoFuente}" 
+                    rows="10" cols="80" autoResize="false" />
+
+                <!-- Botones para cargar código de ejemplo -->
+                <p:commandButton value="Ejemplo 1"
+                    action="#{lexerBuilderBean.cargarEjemplo1}"
+                    process="@this"
+                    update="tablaTokens codigoTextarea"
+                    styleClass="ui-button-secondary" />
+                <p:commandButton value="Ejemplo 2"
+                    action="#{lexerBuilderBean.cargarEjemplo2}"
+                    process="@this"
+                    update="tablaTokens codigoTextarea"
+                    styleClass="ui-button-secondary" />
+                <p:commandButton value="Analizar"
+                    action="#{lexerBuilderBean.analizar}"
+                    update="tablaTokens codigoTextarea"
+                    styleClass="ui-button-primary" />
+            </p:panel>
+
+            <p:dataTable id="tablaTokens" var="token"
+                value="#{lexerBuilderBean.tokens}" style="margin-top:20px">
+                <p:column headerText="Tipo">
+                    <h:outputText value="#{token.tipo}" />
+                </p:column>
+                <p:column headerText="Valor">
+                    <h:outputText value="#{token.valor}" />
+                </p:column>
+                <p:column headerText="Línea">
+                    <h:outputText value="#{token.linea}" />
+                </p:column>
+                <p:column headerText="Columna">
+                    <h:outputText value="#{token.columna}" />
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

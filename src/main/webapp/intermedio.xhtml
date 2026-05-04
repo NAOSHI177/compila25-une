@@ -1,0 +1,57 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="primefaces"
+	template="/WEB-INF/templates/Layout.xhtml">
+
+	<ui:define name="content">
+		<h1 class="aw-page-title">⚙️ Generación de Código Intermedio</h1>
+
+		<h:form id="frmIntermedio">
+			<p:messages id="msgs" closable="true" />
+
+			<p:panel header="Ingrese Código Fuente">
+				<p:inputTextarea id="txtCodigo"
+					value="#{intermedioBean.codigoFuente}" rows="10" cols="80"
+					autoResize="false" placeholder="Escriba el código fuente aquí..." />
+
+				<div style="margin-top: 10px;">
+					<p:commandButton value="Generar" action="#{intermedioBean.generar}"
+						update="resultado tabla"
+						icon="pi pi-cog" />
+
+					<p:commandButton value="Ejemplo"
+						action="#{intermedioBean.cargarEjemplo}"
+						process="@this"
+						update="txtCodigo resultado tabla"
+						icon="pi pi-code" styleClass="ui-button-info"
+						style="margin-left:10px;" />
+				</div>
+			</p:panel>
+
+			<p:outputPanel id="resultado" style="margin-top:20px;">
+				<p:panel header="Resultado">
+					<h:outputText value="#{intermedioBean.resultado}" escape="false" />
+				</p:panel>
+			</p:outputPanel>
+
+			<p:panel header="Tabla de Código Intermedio (TAC)"
+				style="margin-top:20px;">
+				<p:dataTable id="tabla" value="#{intermedioBean.instrucciones}"
+					var="inst" paginator="true" rows="10"
+					styleClass="p-datatable-striped"
+					emptyMessage="(sin instrucciones generadas)">
+
+					<p:column headerText="Paso" style="width:80px;text-align:center;">
+						<h:outputText value="#{inst.paso}" />
+					</p:column>
+
+					<p:column headerText="Código Intermedio">
+						<h:outputText value="#{inst.codigo}"
+							style="font-family:monospace;" />
+					</p:column>
+				</p:dataTable>
+			</p:panel>
+		</h:form>
+	</ui:define>
+</ui:composition>

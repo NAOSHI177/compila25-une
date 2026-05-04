@@ -1,0 +1,68 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="primefaces"
+	template="/WEB-INF/templates/Layout.xhtml">
+
+	<ui:define name="content">
+		<h1 class="aw-page-title">🧩 Compilador 25 - Parser</h1>
+
+		<h:form id="frmParser">
+			<p:messages id="msgs" closable="true" />
+
+			<p:panel header="Analizador Sintáctico">
+				<p:link outcome="index" value="Inicio" />
+				<p:inputTextarea id="codigo" value="#{parserBean.codigoFuente}"
+					rows="10" cols="80" autoResize="false"
+					placeholder="Escriba el código fuente aquí..." />
+
+				<div style="margin-top: 10px;">
+					<p:commandButton value="Analizar" action="#{parserBean.analizar}"
+						update="resultado msgs astTree" icon="pi pi-search" />
+
+					<p:commandButton value="Limpiar" type="reset"
+						styleClass="ui-button-secondary" icon="pi pi-times"
+						style="margin-left:10px;" />
+				</div>
+
+				<div style="margin-top: 10px;">
+					<p:commandButton value="Ejemplo 1" action="#{parserBean.ejemplo1}"
+						process="@this"
+						update="codigo resultado msgs astTree"
+						styleClass="ui-button-success" />
+					<p:commandButton value="Ejemplo 2" action="#{parserBean.ejemplo2}"
+						process="@this"
+						update="codigo resultado msgs astTree"
+						styleClass="ui-button-warning" />
+					<p:commandButton value="Ejemplo 3" action="#{parserBean.ejemplo3}"
+						process="@this"
+						update="codigo resultado msgs astTree" styleClass="ui-button-info" />
+				</div>
+			</p:panel>
+
+			<p:outputPanel id="resultado" style="margin-top:20px;">
+				<p:panel header="Resultado del Análisis">
+					<h:outputText value="#{parserBean.resultado}" escape="false"
+						style="white-space: pre-line;" />
+                        
+                </p:panel>
+
+				<p:panel header="AST - Vista en Árbol"
+					rendered="#{not empty parserBean.treeRoot}">
+					<p:tree id="astTree" value="#{parserBean.treeRoot}" var="nodo">
+						<p:treeNode>
+							<h:outputText value="#{nodo}" />
+						</p:treeNode>
+					</p:tree>
+				</p:panel>
+
+				<p:panel header="AST - Texto Plano"
+					rendered="#{parserBean.raizAST ne null}">
+					<h:outputText value="#{parserBean.raizAST}"
+						style="white-space: pre-wrap;" />
+				</p:panel>
+			</p:outputPanel>
+		</h:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,45 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:p="primefaces"
+    template="/WEB-INF/templates/Layout.xhtml">
+
+    <ui:define name="content">
+        <h1 class="aw-page-title">Compilador 25 - Analizador de Gramáticas</h1>
+
+        <h:form id="frmGramaticas">
+            <p:messages id="msgs" closable="true" />
+
+            <p:panel header="Analizador de Gramáticas">
+                <p:inputTextarea value="#{gramaticasBean.gramatica}" rows="10"
+                    cols="80" autoResize="false"
+                    placeholder="Escriba la gramática aquí..." />
+
+                <div style="margin-top:10px;">
+                    <p:commandButton value="Analizar"
+                        action="#{gramaticasBean.analizar}"
+                        update="resultado msgs"
+                        process="@form"
+                        icon="pi pi-search" />
+
+                    <p:commandButton value="Limpiar" type="reset"
+                        styleClass="ui-button-secondary" icon="pi pi-times"
+                        style="margin-left:10px;" />
+                </div>
+            </p:panel>
+
+            <p:outputPanel id="resultado" style="margin-top:20px;">
+                <p:panel header="Tipo Detectado" rendered="#{not empty gramaticasBean.tipo}">
+                    <h:outputText value="#{gramaticasBean.tipo}" />
+                </p:panel>
+
+                <p:panel header="Derivaciones" rendered="#{not empty gramaticasBean.derivaciones}">
+                    <p:dataList value="#{gramaticasBean.derivaciones}" var="deriv">
+                        #{deriv}
+                    </p:dataList>
+                </p:panel>
+            </p:outputPanel>
+        </h:form>
+    </ui:define>
+</ui:composition>
